@@ -41,8 +41,6 @@ h1 i,h2 i{font:italic .67em/1 var(--roman);letter-spacing:-.022em;margin-left:.0
 #plate img,#plate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #plate img{object-fit:contain}
 #experience{grid-row:3;margin-bottom:clamp(19px,5.4vh,100px);align-self:end}
-#wave{width:100%;display:block;height:clamp(40px,8.4vh,105px);overflow:visible;margin:0 0 clamp(10px,2.1vh,34px);color:#647e50}
-#hint{font-family:var(--book);font-size:clamp(1rem,1.17vw,1.35rem);letter-spacing:-.056em;margin:0 0 clamp(14px,2.65vh,36px);color:#33493a}
 .actions,.links{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .actions button{font-size:clamp(.92rem,1.09vw,1.12rem);gap:clamp(7px,.7vw,14px);font-weight:500}
 .round{width:clamp(40px,3.2vw,52px);aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;position:relative;border:1px solid #acb9aa;transition:background .18s ease,border-color .18s,color .18s}
@@ -97,16 +95,12 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   #experience{margin-bottom:clamp(20px,3.8vw,58px)}
   .caption{margin-top:1.9vw}
   .spec{margin-top:1.6vw}
-  #wave{height:5vw;margin-bottom:1.5vw}
-  #hint{margin-bottom:1.5vw}
 }
 @media(max-height:680px) and (min-width:921px){
   :root{--edge:4.2vh;--col:clamp(287px,24vw,370px);--gap:3.5vw}
   #experience{margin-bottom:3.2vh}
-  #wave{height:7vh;margin-bottom:1.4vh}
   .caption{margin-top:1.3vh}
   .spec{margin-top:1.8vh}
-  #hint{margin-bottom:1.4vh}
   .links{padding-top:.8vh}
 }
 @media(max-width:920px),(max-aspect-ratio: 6/5){
@@ -122,10 +116,8 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   .english{font-size:clamp(1.37rem,4.6vw,2rem);margin-top:.14em}
   .spec{font-size:.9rem;position:absolute;bottom:.08rem;right:0;text-align:right;line-height:1.55;margin:0}
   #stage{grid-column:1 / -1;grid-row:3}
-  #experience{grid-row:4;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;margin-top:clamp(22px,4.2svh,50px)}
-  #wave{height:clamp(28px,6.6vw,48px);margin:0 0 14px;width:100%;max-width:220px}
-  #hint{grid-row:2;grid-column:1;margin:0;font-size:clamp(1rem,2.75vw,1.2rem)}
-  .actions{grid-row:1/3;grid-column:2;align-self:center;justify-content:flex-end;gap:26px}
+  #experience{grid-row:4;align-items:center;margin-top:clamp(22px,4.2svh,50px)}
+  .actions{align-self:center;justify-content:space-between;gap:16px}
   .actions button{font-size:.95rem}
   .links{grid-row:5;padding-top:12px;margin-top:clamp(23px,4svh,48px)}
 }
@@ -134,10 +126,8 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   #stage{width:100vw}
   .spec{display:none}
   .caption{margin-top:clamp(12px,2.5svh,28px);margin-bottom:clamp(14px,2.5svh,30px)}
-  #experience{grid-template-columns:auto 1fr;gap:clamp(14px,2.6svh,30px) 20px;margin-top:clamp(10px,2.2svh,28px)}
-  #wave{height:34px;margin:0;grid-column:2;grid-row:1}
-  #hint{grid-column:1;grid-row:1;font-size:1rem}
-  .actions{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:12px;padding-right:3px}
+  #experience{margin-top:clamp(10px,2.2svh,28px)}
+  .actions{gap:12px;padding-right:3px}
   .actions button{gap:12px;font-size:1rem}
   .round{width:44px}
   .links{margin-top:clamp(15px,3svh,32px);padding-top:1.2svh}
@@ -153,9 +143,8 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   .byline{gap:7px;grid-row:1}
   h1{font-size:clamp(1.54rem,3.4vw,2rem)}
   .english{font-size:1.17rem}
-  .spec,#wave{display:none}
+  .spec{display:none}
   #experience{grid-row:3;display:block}
-  #hint{font-size:.88rem;margin-bottom:10px}
   .actions,.links{gap:7px;justify-content:space-between}
   .actions button,.links button{font-size:.875rem;gap:5px}
   .actions button .round{width:33px}
@@ -176,8 +165,6 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   .english{font-size:1.27rem}
   .spec{position:static;text-align:left;font-size:.88rem;margin-top:12px}
   #experience{display:block;grid-row:3}
-  #wave{height:5vw;margin-bottom:9px}
-  #hint{font-size:.92rem;margin-bottom:.6rem}
   .actions,.links{justify-content:space-between;gap:7px}
   .round{width:36px}
   .actions button,.links button{gap:5px;font-size:.875rem}
@@ -195,8 +182,7 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   .spec span:last-child:before{content:"·";display:inline-block;margin:0 9px}
 }
 @media (max-width:740px) and (min-aspect-ratio:6/5) and (max-height:617px){
-  .spec,#wave{display:none}
-  .actions .sound .label{display:none}
+  .spec{display:none}
 }
 .play-copy{display:grid;gap:3px;justify-items:start;text-align:left;line-height:1.28}
 .track{display:flex;align-items:center;gap:.24em;font-size:clamp(.75rem,.84vw,.9rem);font-weight:400;color:var(--olive);letter-spacing:-.025em;line-height:1.4}
@@ -231,32 +217,27 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
 
 /* Both modes share the margin of the print. */
 #experience{container:margin / inline-size}
-#hint{line-height:1.65}
 .actions .round{flex-shrink:0}
 .actions .live .icon{width:18px;height:18px}
 .actions .live[aria-pressed=true] .round{outline:1px solid #748975;outline-offset:3px}
 .links{gap:6px;container:tools / inline-size}
 .links button{font-size:clamp(.81rem,.9vw,1.05rem);gap:.38em;letter-spacing:-.045em}
-.links .sound[aria-pressed=true]{color:#1f482f}
 #mini .live[aria-pressed=true],#mini .play[aria-pressed=true]{color:var(--paper);background:var(--ink)}
 @container margin (max-width:270px){
   .actions{gap:6px}
   .actions button{gap:6px;font-size:.91rem}
   .actions .round{width:36px}
   .actions .track{font-size:.72rem;letter-spacing:-.05em}
-  #hint{font-size:.98rem}
 }
 @container margin (max-width:236px){
   .actions button{gap:5px;font-size:.85rem}
   .actions .round{width:33px}
   .actions .track{font-size:.67rem}
-  #hint{font-size:.89rem}
 }
 @container margin (max-width:217px){
   .actions .track{display:none}
   .actions .round{width:30px}
   .actions .icon{width:16px;height:16px}
-  #hint{font-size:.82rem}
 }
 @container tools (max-width:240px){
   .links button{font-size:.775rem;gap:.24em}
@@ -265,58 +246,115 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
 @container tools (max-width:208px){
   .links button{min-width:38px;font-size:.81rem}
   #details .icon,#expand .icon{display:none}
-  .sound .label{display:none}
-  .links .sound .icon{width:18px;height:18px}
 }
 @media (min-width:601px) and (max-aspect-ratio:6/5) and (min-height:511px){
-  #experience{grid-template-columns:minmax(185px,1fr) auto;gap:0 20px}
+
   .actions{gap:clamp(18px,3vw,42px)}
 }
 @media (max-width:600px) and (orientation:portrait){
   .links button{font-size:.89rem}
-  #wave{max-width:150px;justify-self:end}
-  #experience{grid-template-columns:auto minmax(0,1fr);column-gap:14px}
+
 }
 @media (max-width:365px) and (orientation:portrait){
   .links button{font-size:.8rem}
-  #hint{font-size:.92rem}
 }
 @media (max-height:510px) and (orientation:landscape){
   .caption{margin-top:0;margin-bottom:0}
   .actions .track{display:none}
-  #hint{font-size:.84rem}
-  .spec,#wave{display:none}
-}
-@media (max-width:600px) and (orientation:landscape) and (min-height:511px){
-  #experience{grid-template-columns:1fr 1fr;gap:14px}
-  #wave{margin:0}
-  #hint{grid-row:1;grid-column:2}
-  .actions{grid-row:2;grid-column:1/-1;justify-content:space-between}
   .spec{display:none}
 }
-@media (max-height:320px) and (orientation:landscape){
-  #hint{display:none}
+@media (max-width:600px) and (orientation:landscape) and (min-height:511px){
+  #experience{gap:14px}
+
+  .spec{display:none}
 }
 
-
-
-/* Leave the same footprint for the two-line cues in the margin. */
-#hint{word-break:keep-all;text-wrap:balance}
-@container margin (min-width:230px) and (max-width:298px){
-  #hint{font-size:clamp(.875rem,5.48cqi,1rem);letter-spacing:-.074em}
+/* The speaker sits at the head of the listening controls, level with the wind drawing. */
+.sound-line{display:flex;align-items:center;gap:clamp(14px,6cqi,28px)}
+#wave{display:block;min-width:0;flex:1 1 0;width:0;overflow:visible;height:clamp(26px,17cqi,72px);color:#647e50}
+.sound{border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--paper);font-weight:550}
+.sound[aria-pressed=true]{background:#e5ecdf;color:var(--ink);border-color:#718970}
+.sound-line .sound{flex:none;min-height:clamp(44px,14cqi,54px);padding:0 1.12em;font-size:clamp(.94rem,5.35cqi,1.16rem);gap:.54em;letter-spacing:-.036em}
+.sound .icon{stroke-width:1.75;width:1.32em;height:1.32em}
+.guide{font:400 clamp(.87rem,5.18cqi,1.31rem)/1.68 var(--book);letter-spacing:-.062em;color:#33493a;min-height:5.04em;display:flex;flex-direction:column;justify-content:center;margin:clamp(12px,2.05vh,32px) 0 clamp(14px,2.35vh,34px)}
+#live-intro{color:var(--ink)}
+#brief-hint{display:none}
+#mini .sound{border-radius:28px;padding:0 .88em;gap:.42em;font-size:.89rem}
+#mini .sound[aria-pressed=false]{background:var(--ink);color:var(--paper)}
+@media (hover:hover){
+  .sound[aria-pressed=false]:hover,#mini .sound[aria-pressed=false]:hover{background:#395842}
+  .sound[aria-pressed=true]:hover,#mini .sound[aria-pressed=true]:hover{background:#d4dfcb}
 }
-@media (max-width:600px) and (orientation:portrait){
-  #stage{width:100%}
-  #experience{grid-template-columns:minmax(0,auto) minmax(51px,1fr);column-gap:9px}
-  #hint{font-size:clamp(.89rem,3.8vw,1.0625rem);letter-spacing:-.069em}
-  #wave{height:clamp(18px,5.4vw,32px)}
+@container margin (max-width:265px){
+  .guide{font-size:clamp(.81rem,5.4cqi,.91rem);letter-spacing:-.077em}
+  .sound-line .sound{padding:0 .91em}
 }
-@media (max-width:369px) and (orientation:portrait){
-  #wave{display:none}
-  #hint{grid-column:1/-1;font-size:clamp(.875rem,4.6vw,1rem)}
+@container margin (max-width:247px){
+  .gesture{display:none}
+  .guide{font-size:.835rem}
+}
+@container margin (max-width:232px){
+  #brief-hint:not([hidden]){display:block}
+  .guide:has(#brief-hint:not([hidden])) #hint{display:none}
+  .guide{font-size:clamp(.76rem,6.59cqi,.925rem)}
+}
+@media (min-width:921px) and (min-aspect-ratio:6/5){
+  #experience{margin-bottom:clamp(12px,3.85vh,64px)}
+  .guide{margin-right:-14px}
 }
 @media (min-width:601px) and (max-aspect-ratio:6/5) and (min-height:511px){
-  #hint{font-size:clamp(.895rem,2.08vw,1.08rem);letter-spacing:-.067em}
+  #folio{padding-top:16px;padding-bottom:13px}
+  #experience{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px clamp(22px,6vw,70px)}
+  .sound-line,.guide{grid-column:1;max-width:396px}
+  .guide{margin:0;font-size:clamp(.9rem,2.1vw,1.17rem)}
+  #wave{height:clamp(35px,6vw,64px)}
+  .actions{grid-column:2;grid-row:1/3;flex-direction:column;align-items:flex-start;gap:clamp(13px,2.45svh,30px)}
+}
+@media(max-width:600px){
+  #stage{width:100%}
+  #experience{display:block}
+  .guide{font-size:clamp(.91rem,4.12vw,1.13rem);margin:clamp(10px,1.9svh,23px) 0;line-height:1.57;min-height:4.71em}
+  .sound-line .sound{font-size:1rem;min-height:44px}
+  #wave{height:clamp(33px,11.3vw,60px)}
+}
+@media(max-width:365px){
+  .guide{font-size:clamp(.86rem,4.3vw,.96rem)}
+  #mini{gap:1px;padding:4px}
+  #mini button{min-width:43px}
+  #mini .sound{font-size:.835rem;padding:0 .6rem;gap:.35rem}
+}
+@media(max-height:680px) and (min-aspect-ratio:6/5){
+  .guide{margin:8px 0;line-height:1.55;min-height:4.65em}
+  .sound-line .sound{min-height:44px;font-size:.91rem}
+  #wave{height:34px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #experience{margin:0 var(--gap) 0 0}
+  .guide{font-size:clamp(.78rem,5.3cqi,.935rem);line-height:1.46;min-height:4.38em;margin:6px 0;letter-spacing:-.075em}
+  .sound-line .sound{min-height:40px;font-size:.88rem}
+  #wave{height:29px}
+  .links{margin-top:6px}
+  .guide{margin-right:-9px}
+}
+@media(max-height:355px) and (orientation:landscape){
+  .byline{margin-top:1px}
+  .sigil{width:25px}
+  .caption{margin:1px var(--gap) 4px 0}
+  h1{font-size:1.34rem}
+  .english{font-size:1rem}
+}
+@media(max-width:370px) and (max-height:615px) and (orientation:portrait){
+  #folio{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(3px,env(safe-area-inset-bottom))}
+  .sigil{width:27px}
+  .caption{margin:5px var(--pad) 8px}
+  h1{font-size:1.85rem}
+  .english{font-size:1.12rem}
+  .guide{margin:6px 0}
+  .links{padding-top:1px;margin-top:5px}
+}
+@media(min-width:601px) and (max-width:920px) and (min-aspect-ratio:6/5) and (min-height:511px){
+  .caption{margin-bottom:12px}
+  .guide{margin-right:-10px}
 }
 </style>
 
@@ -351,8 +389,17 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
       </div>
     </section>
     <section id="experience" aria-label="연주와 감상">
-      <svg id="wave" viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <p id="hint" aria-live="polite">소리를 켜고 그림 위를 천천히 쓸어 보세요.<br>풀잎 사이로 바람 소리가 들려옵니다.</p>
+      <div class="sound-line">
+        <button class="sound" data-action="sound" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기 (M)">
+          <svg class="icon" aria-hidden="true"><use href="#i-quiet"/></svg><span class="label">소리 켜기</span>
+        </button>
+        <svg id="wave" viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="guide">
+        <p id="hint" aria-live="polite">소리를 켜고 그림 위를 천천히 쓸어 보세요.<br>풀잎 사이로 바람 소리가 들려옵니다.</p>
+        <p id="brief-hint">그림 위를 쓸어 보세요.<br>바람 소리가 들립니다.</p>
+        <p id="live-intro">‘직접 연주’에선 <span class="gesture">손끝을 따라 </span>피아노가 울립니다.</p>
+      </div>
       <div class="actions">
         <button class="live" data-action="live" aria-label="직접 연주" aria-describedby="live-description" aria-pressed="false" title="직접 연주 (L)">
           <span class="round"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg></span>
@@ -375,16 +422,13 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
     </section>
     <nav class="links" aria-label="감상 도구">
       <button id="details" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>작품 정보</button>
-      <button class="sound" data-action="sound" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기 (M)">
-        <svg class="icon" aria-hidden="true"><use href="#i-quiet"/></svg><span class="label">소리 켜기</span>
-      </button>
       <button id="expand" title="크게 보기 (F)"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg>크게 보기</button>
     </nav>
   </main>
   <nav id="mini" hidden aria-label="확대 감상 도구">
     <button data-action="live" class="live" title="직접 연주" aria-label="직접 연주" aria-describedby="live-description" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg></button>
     <button data-action="play" class="play" title="바람 재생" aria-label="바람 재생" aria-describedby="music-description" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-    <button data-action="sound" class="sound" title="소리 켜기" aria-label="소리 켜기" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-quiet"/></svg></button>
+    <button data-action="sound" class="sound" title="소리 켜기" aria-label="소리 켜기" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-quiet"/></svg><span class="label">소리 켜기</span></button>
     <button id="fit" aria-label="전체 그림 보기" title="전체 그림 보기">전체</button>
     <button id="leave" aria-label="크게 보기 종료" title="크게 보기 종료 (Esc)"><svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg></button>
   </nav>
@@ -1056,6 +1100,8 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
     else if(playing)lines=['네 차례의 바람을 따라','피아노와 비올라의 선율이 흐릅니다.'];
     else if(soundOn)lines=['그림 위를 천천히 쓸어 보세요.','풀잎 사이로 바람 소리만 들립니다.'];
     else lines=['소리를 켜고 그림 위를 천천히 쓸어 보세요.','풀잎 사이로 바람 소리가 들려옵니다.'];
+    $('#live-intro').hidden=live||playing;
+    $('#brief-hint').hidden=live||playing;
     $('#hint').replaceChildren(lines[0],document.createElement('br'),lines[1]);
   }
   canHover.addEventListener?.('change',()=>{if(live&&!introduced)updateCue()});

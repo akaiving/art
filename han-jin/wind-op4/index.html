@@ -570,8 +570,32 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   // Sound is decoded locally, only in response to an explicit audio action.
   let context=null,bus=null,panNode=null,tone=null,source=null,bufferTask=null;
   
+  // On iOS, Web Audio alone can follow the silent switch. Request media
+  // playback inside the listener's explicit sound gesture, before AudioContext.
+  let previousAudioType=null;
+  function usePlayback(active){
+    try{
+      const session=navigator.audioSession;
+      if(!session || !('type' in session))return;
+      if(active){
+        if(previousAudioType===null)previousAudioType=session.type||'auto';
+        if(session.type!=='playback')session.type='playback';
+      }else if(previousAudioType!==null){
+        if(session.type==='playback')session.type=previousAudioType;
+        previousAudioType=null;
+      }
+    }catch(_){ /* The Audio Session API is optional. Keep Web Audio usable. */ }
+  }
+  function resumeSound(){
+    if(!soundOn||!context||document.hidden)return;
+    usePlayback(true);
+    if(context.state==='suspended'||context.state==='interrupted'){
+      context.resume().catch(()=>{}); // Retry on the next gesture if needed.
+    }
+  }
   function soundMode(on){
     soundOn=on;
+    usePlayback(on);
     paintButton('sound',on,on?'소리 끄기':'소리 켜기',on?'sound':'quiet');
   }
   function embedded(key){const el=document.getElementById('asset-'+key);if(!el)return null;
@@ -674,6 +698,7 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
       air.pulses.length=0;playMode(false);wake();return;
     }
     air.pulses.length=0;
+    resumeSound();
     progress=0;cue=0;scoreLast=performance.now();playMode(true);wake();
   }
   function scoreTick(dt){
@@ -758,7 +783,7 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
     let p=readPoint(e),now=performance.now();contacts.set(e.pointerId,{...p,time:now,down:true,first:now,hold:now});
     try{plate.setPointerCapture(e.pointerId)}catch(_){}
     pluck(p.x,p.y,e.pointerType==='pen'?.88+e.pressure*.35:1.06);
-    if(soundOn&&context?.state==='suspended')context.resume().catch(()=>{});
+    resumeSound();
   }
   function move(e){
     if(!ready)return;
@@ -831,8 +856,8 @@ h3{font:normal 1.08rem/1.65 var(--book);letter-spacing:-.05em;margin-bottom:6px}
   dialog.addEventListener('close',()=>{last=0;scoreLast=0;wake()});
   document.addEventListener('visibilitychange',()=>{
     contacts.clear();last=0;scoreLast=0;
-    if(document.hidden){hush();cancelAnimationFrame(next);next=0;quiet=true}
-    else wake();
+    if(document.hidden){hush();usePlayback(false);cancelAnimationFrame(next);next=0;quiet=true}
+    else{resumeSound();wake()}
   });
   window.addEventListener('blur',()=>contacts.clear());
   async function init(){
